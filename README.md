@@ -72,7 +72,7 @@ I also try to be clear about where the evidence stops. In a sales and order revi
 | **Row level calculated fields** | Building revenue, cost and profit from price and quantity on each row, so every measure still reconciles when a filter changes |
 | **Table relationships** | Linking a transaction table to a target table so actual performance reads against plan |
 | **COUNTD** | Counting orders once where the data holds one row per product line, instead of counting lines as orders |
-| **Dashboard filters** | Category and year filters that cut six charts on one page at once |
+| **Dashboard filters** | Category and year filters that cut five charts on one page at once |
 | **Layered bar charts** | Putting revenue and profit on the same bar, so the gap between them is the finding |
 | **Scatter with size encoding** | Plotting margin against discount rate with profit as the bubble size, so the cost of a discount shows in position and in size together |
 
@@ -140,7 +140,7 @@ Project based analytics on industry datasets, each scoped to a business brief an
 
 **Problem:** A midsize omnichannel retailer had grown sales in each of three years. Management could see the top line rising and nothing underneath it. The brief asked whether that growth was producing profit, what discounting was costing, and which categories, channels and regions were carrying the business.
 
-**What I did:** Built the measure layer in Tableau from row level price, cost, quantity and discount, related the sales table to a target table so performance could be read against plan, and delivered a six chart dashboard filtered by category and year. Partway through the build I found my revenue measure was multiplying two totals together instead of multiplying on each row, which had inflated reported revenue by a factor of nine. I caught it by checking whether the three year figures summed to the unfiltered total, and documented the error and the test in the repository.
+**What I did:** Built the measure layer in Tableau from row level price, cost, quantity and discount, related the sales table to a target table so performance could be read against plan, and delivered a five chart dashboard filtered by category and year. Partway through the build I found my revenue measure was multiplying two totals together instead of multiplying on each row, which had reported revenue as $9.13B against an actual $988,237.75. I caught it by checking whether the three year figures summed to the unfiltered total, and documented the error and the test in the repository.
 
 **What it showed:** Revenue grew 33.6% across three years while profit margin moved 0.22 of a percentage point, so the growth was adding volume and nothing else. The ranking by revenue is close to the reverse of the ranking by margin: laptops and phones take a third of all revenue at 7.57% and 11.89% margin, while accessories return 47.50% on a quarter of that revenue. November is the largest month of the year and one of the least profitable, selling 42% more than September at a 16.57% margin against 24.31%, because the average discount more than doubles. Across three years discounting gave away $82,670.70, worth 37% of total profit, and at a 30% discount the business sells at a loss.
 
