@@ -14,11 +14,13 @@
 
 > I find what is broken in the data, quantify what it costs, and show teams how to fix it.
 
-My background is operational, which shapes how I read data. I came up producing numbers that people acted on the same day, so I tend to skip past what a number is and go looking for why it moved, and then for what anyone is supposed to do about it. Banking, manufacturing, logistics, the question has been the same every time.
+My background is operational, which shapes how I read data. I came up producing numbers that people acted on the same day, so I tend to skip past what a number is and go looking for why it moved, and then for what anyone is supposed to do about it. Banking, manufacturing, retail, logistics, the question has been the same every time.
 
 ## 🔎 How I Work
 
 I write the business question in plain English before I touch a query. What are we trying to find out, what data answers it, what does the answer look like. Then I validate every summary figure against a control total before I present it, because a clean looking dashboard built on an unverified join is worse than no dashboard.
+
+The check I trust most is the simplest one. A total has to equal the sum of its parts. On a retail dashboard I had built, the three year figures came to a third of the unfiltered total, which told me the measure was not a total at all. Two measures reconciled and four did not, and the four that failed were the four built on multiplication. That narrowed it to one line of code before I had looked at a single chart.
 
 I also try to be clear about where the evidence stops. In a sales and order review, nearly 20% of orders sat in a pending status. I could quantify the exposure and rule out the obvious causes, but the data could not tell me why. I said so, and left it flagged for investigation.
 
@@ -33,6 +35,7 @@ I also try to be clear about where the evidence stops. In a sales and order revi
 | **An assumption needs testing, not confirming** | Design the query so it can disprove the belief, then report what it actually shows |
 | **The biggest bar is not the biggest problem** | Compare rates across groups instead of counts, so the largest group is not mistaken for the worst performing one |
 | **Size is being mistaken for risk** | Separate exposure from failure rate, because the biggest balance and the biggest problem are often different things |
+| **A measure does not reconcile** | Test whether the filtered parts sum to the whole, because an aggregate that does not add up is not a total |
 | **The numbers need to be trusted** | Validate every figure against a control total before it goes anywhere |
 
 ### SQL
@@ -62,6 +65,17 @@ I also try to be clear about where the evidence stops. In a sales and order revi
 | **Conditional formatting by measure** | Letting thresholds flag themselves as the data changes, instead of colouring by hand |
 | **Decomposition trees** | Drilling exposure through product, segment, geography and branch type in one visual |
 
+### Tableau
+
+| Capability | Applied to |
+|---|---|
+| **Row level calculated fields** | Building revenue, cost and profit from price and quantity on each row, so every measure still reconciles when a filter changes |
+| **Table relationships** | Linking a transaction table to a target table so actual performance reads against plan |
+| **COUNTD** | Counting orders once where the data holds one row per product line, instead of counting lines as orders |
+| **Dashboard filters** | Category and year filters that cut six charts on one page at once |
+| **Layered bar charts** | Putting revenue and profit on the same bar, so the gap between them is the finding |
+| **Scatter with size encoding** | Plotting margin against discount rate with profit as the bubble size, so the cost of a discount shows in position and in size together |
+
 ### Excel
 
 | Capability | Applied to |
@@ -71,7 +85,7 @@ I also try to be clear about where the evidence stops. In a sales and order revi
 | **Pivot architecture** | Seven PivotTables on one shared cache, with slicers filtering the whole page from one click |
 | **Picking the right average** | Banding categories against the median, not the mean, because one big value drags an average and puts the rest in the wrong group |
 
-`SQL Server` `PostgreSQL` `Power BI` `Power Query` `DAX` `Excel`
+`SQL Server` `PostgreSQL` `Power BI` `Power Query` `DAX` `Tableau` `Excel`
 
 ---
 
@@ -89,7 +103,7 @@ When the data can size a problem but not explain it, I say so. A guess that soun
 
 **Logistics Operations Associate, JD.com** · Jul 2025 to present
 
-Run the daily operation of a last mile delivery station handling peaks over 1,000 parcels a day, from round allocation and dispatch for 8 to 10 drivers through to the daily, weekly and monthly reporting read each morning by station management, the regional head and other departments across the EU logistics network. The station holds a 99.6% fulfilment rate at Top 5 in the network and a 100% returns pickup rate at the No. 1 position.
+Run the daily operation of a last mile delivery station handling peaks over 1,000 parcels a day, from round allocation and dispatch for 8 to 10 drivers through to the daily, weekly and monthly reporting read each morning by station management, the regional head and other departments across the EU logistics network. The station reached a 99.6% fulfilment rate, ranked Top 5 in the network, and a 100% returns pickup rate, ranked first across the EU network.
 
 Surface driver performance gaps early enough to act on them, by querying the station's retained delivery history in SQL to answer questions the standard reporting does not cover: how a named driver has performed month on month and year on year, pickups missed against pickups completed, and which customer complaints attach to them. The answer goes to my manager as a written report, or as an Excel or Power BI dashboard where it needs one.
 
@@ -113,10 +127,22 @@ Project based analytics on industry datasets, each scoped to a business brief an
 
 | Project | Tools | Focus |
 |---|---|---|
+| [Retail Sales and Profitability Analysis](https://github.com/Marvllous/retail-sales-and-profitability-analysis) | Tableau | Growth against margin, discounting and returns |
 | [Bank Loan Default Analysis](https://github.com/Marvllous/bank-loan-default-analysis) | Power BI, Power Query, DAX | Loan defaults, arrears and loss concentration |
-| [Loan Portfolio Risk Analysis](https://github.com/Marvllous/loan-portfolio-risk-analysis) | Power BI, DAX | Credit risk, defaults and exposure |
 | [Production Downtime Analysis](https://github.com/Marvllous/production-downtime-analysis) | SQL Server, Power BI | Production downtime and bottlenecks |
+| [Loan Portfolio Risk Analysis](https://github.com/Marvllous/loan-portfolio-risk-analysis) | Power BI, DAX | Credit risk, defaults and exposure |
 | [Sales and Order Analysis](https://github.com/Marvllous/sales-and-order-analysis) | Excel | Sales, margin and channel analysis |
+
+<br>
+
+### [Retail Sales and Profitability Analysis](https://github.com/Marvllous/retail-sales-and-profitability-analysis)
+`Tableau` `Excel` · 10Alytics, 2026
+
+**Problem:** A midsize omnichannel retailer had grown sales in each of three years. Management could see the top line rising and nothing underneath it. The brief asked whether that growth was producing profit, what discounting was costing, and which categories, channels and regions were carrying the business.
+
+**What I did:** Built the measure layer in Tableau from row level price, cost, quantity and discount, related the sales table to a target table so performance could be read against plan, and delivered a six chart dashboard filtered by category and year. Partway through the build I found my revenue measure was multiplying two totals together instead of multiplying on each row, which had inflated reported revenue by a factor of nine. I caught it by checking whether the three year figures summed to the unfiltered total, and documented the error and the test in the repository.
+
+**What it showed:** Revenue grew 33.6% across three years while profit margin moved 0.22 of a percentage point, so the growth was adding volume and nothing else. The ranking by revenue is close to the reverse of the ranking by margin: laptops and phones take a third of all revenue at 7.57% and 11.89% margin, while accessories return 47.50% on a quarter of that revenue. November is the largest month of the year and one of the least profitable, selling 42% more than September at a 16.57% margin against 24.31%, because the average discount more than doubles. Across three years discounting gave away $82,670.70, worth 37% of total profit, and at a 30% discount the business sells at a loss.
 
 <br>
 
@@ -131,17 +157,6 @@ Project based analytics on industry datasets, each scoped to a business brief an
 
 <br>
 
-### [Loan Portfolio Risk Analysis](https://github.com/Marvllous/loan-portfolio-risk-analysis)
-`Power BI` `DAX` `Power Query` · 10Alytics, 2026
-
-**Problem:** A lending dataset of 5,000 loans and $636.68M of lending, held in one flat table of 37 columns. No model behind it and no way to group, compare or drill into anything, so nobody could say where the credit risk sat.
-
-**What I did:** Modelled it into a star schema with one fact table and six dimensions covering branch, calendar, collateral type, customer and loan type, testing every key for conflicting attributes before collapsing duplicates. Built a continuous calendar in DAX, held every measure in a dedicated table, and added a calculated column bucketing loan ageing into 30 day bands. Delivered a two page dashboard covering profit and loss, with cross-filtering, slicers and thresholds that flag themselves.
-
-**What it showed:** 93.8% of the 209 defaults came from one customer segment holding 29% of the lending. Mortgage held 88% of the outstanding balance and under 10% of the failures, so the largest exposure and the real losses sat in different products. That moved the recommendation from collections to underwriting. Collections chases money that has already gone.
-
-<br>
-
 ### [Production Downtime Analysis](https://github.com/Marvllous/production-downtime-analysis)
 `SQL Server` `Power BI` · Amdari, 2025 to 2026
 
@@ -150,6 +165,17 @@ Project based analytics on industry datasets, each scoped to a business brief an
 **What I did:** Checked row counts and null distribution across all 13 factor columns before transforming anything, then used UNPIVOT to restructure those columns into rows that could be grouped and joined to the factor reference table. Measured each operator's delay rate as a share of their own batches using COUNT(DISTINCT) on both sides, because counting raw events would have penalised whoever ran the most work. Built a three page Power BI dashboard covering downtime factors, duration and operator scheduling, filtered by product, operator and date.
 
 **What it showed:** 363 of 645 batches delayed, 21.74 days of production time lost. 610 of the 885 downtime events were non-operator, 68.93% by frequency and 70.14% by duration, so both measures land in the same place. Three of the top four causes were process and supply: cleaning and sanitation cycles, raw material shortage and scheduling delays. The fix moved away from performance management and towards maintenance scheduling, supply and cleaning cycle planning.
+
+<br>
+
+### [Loan Portfolio Risk Analysis](https://github.com/Marvllous/loan-portfolio-risk-analysis)
+`Power BI` `DAX` `Power Query` · 10Alytics, 2026
+
+**Problem:** A lending dataset of 5,000 loans and $636.68M of lending, held in one flat table of 37 columns. No model behind it and no way to group, compare or drill into anything, so nobody could say where the credit risk sat.
+
+**What I did:** Modelled it into a star schema with one fact table and six dimensions covering branch, calendar, collateral type, customer and loan type, testing every key for conflicting attributes before collapsing duplicates. Built a continuous calendar in DAX, held every measure in a dedicated table, and added a calculated column bucketing loan ageing into 30 day bands. Delivered a two page dashboard covering profit and loss, with cross-filtering, slicers and thresholds that flag themselves.
+
+**What it showed:** 93.8% of the 209 defaults came from one customer segment holding 29% of the lending. Mortgage held 88% of the outstanding balance and under 10% of the failures, so the largest exposure and the real losses sat in different products. That moved the recommendation from collections to underwriting. Collections chases money that has already gone.
 
 <br>
 
