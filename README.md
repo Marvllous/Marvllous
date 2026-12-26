@@ -85,7 +85,7 @@ I also try to be clear about where the evidence stops. In a sales and order revi
 | **Pivot architecture** | Seven PivotTables on one shared cache, with slicers filtering the whole page from one click |
 | **Picking the right average** | Banding categories against the median, not the mean, because one big value drags an average and puts the rest in the wrong group |
 
-`SQL Server` `PostgreSQL` `Power BI` `Power Query` `DAX` `Tableau` `Excel`
+`SQL Server` `PostgreSQL` `Power BI` `Power Query` `DAX` `Tableau` `Excel` `PowerPoint`
 
 ---
 
@@ -123,15 +123,15 @@ Applied analytics programme, project delivery. Project work on industry datasets
 
 ## 📁 Analytics Projects
 
-Project based analytics on industry datasets, each scoped to a business brief and delivered end to end. Full documentation, queries, DAX, dashboards and raw source data are published in each repository, so every figure below can be reproduced from source.
+Project based analytics on industry datasets, each scoped to a business brief and delivered end to end. Full documentation, queries, DAX, dashboards, presentation decks and raw source data are published in each repository, so every figure below can be reproduced from source.
 
 | Project | Tools | Focus |
 |---|---|---|
 | [Retail Sales and Profitability Analysis](https://github.com/Marvllous/retail-sales-and-profitability-analysis) | Tableau | Growth against margin, discounting and returns |
 | [Bank Loan Default Analysis](https://github.com/Marvllous/bank-loan-default-analysis) | Power BI, Power Query, DAX | Loan defaults, arrears and loss concentration |
-| [Production Downtime Analysis](https://github.com/Marvllous/production-downtime-analysis) | SQL Server, Power BI | Production downtime and bottlenecks |
+| [Production Downtime Analysis](https://github.com/Marvllous/production-downtime-analysis) | SQL Server, Power BI, PowerPoint | Production downtime and bottlenecks |
 | [Loan Portfolio Risk Analysis](https://github.com/Marvllous/loan-portfolio-risk-analysis) | Power BI, DAX | Credit risk, defaults and exposure |
-| [Sales and Order Analysis](https://github.com/Marvllous/sales-and-order-analysis) | Excel | Sales, margin and channel analysis |
+| [Sales and Order Analysis](https://github.com/Marvllous/sales-and-order-analysis) | Excel, PowerPoint | Sales, margin and channel analysis |
 
 <br>
 
@@ -158,7 +158,7 @@ Project based analytics on industry datasets, each scoped to a business brief an
 <br>
 
 ### [Production Downtime Analysis](https://github.com/Marvllous/production-downtime-analysis)
-`SQL Server` `Power BI` · Amdari, 2025 to 2026
+`SQL Server` `Power BI` `PowerPoint` · Amdari, 2025 to 2026
 
 **Problem:** A manufacturing dataset covering 645 production batches at a site losing an estimated $1.5M a year to unplanned downtime, with no visibility on the cause. The brief recorded that management assumed operator error was the main driver.
 
@@ -180,7 +180,7 @@ Project based analytics on industry datasets, each scoped to a business brief an
 <br>
 
 ### [Sales and Order Analysis](https://github.com/Marvllous/sales-and-order-analysis)
-`Excel` · Amdari, 2026
+`Excel` `PowerPoint` · Amdari, 2026
 
 **Problem:** One month of sales and order data for a beverage distributor, held in three unlinked tables carrying 259 rows for 250 real orders, inconsistent text fields and dates stored as serial numbers. Revenue was visible, what drove it was not.
 
