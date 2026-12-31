@@ -85,7 +85,17 @@ I also try to be clear about where the evidence stops. In a sales and order revi
 | **Pivot architecture** | Seven PivotTables on one shared cache, with slicers filtering the whole page from one click |
 | **Picking the right average** | Banding categories against the median, not the mean, because one big value drags an average and puts the rest in the wrong group |
 
-`SQL Server` `PostgreSQL` `Power BI` `Power Query` `DAX` `Tableau` `Python` `pandas` `Excel` `PowerPoint`
+### Python
+
+| Capability | Applied to |
+|---|---|
+| **pandas measure layer** | Rebuilding revenue, cost, profit and margin from row level price, cost, quantity and discount, then grouping by year, category and discount band |
+| **Reproducing a build in a second tool** | Recomputing all 14 figures published from a Tableau analysis and checking each against the original, so a disagreement surfaces before a stakeholder sees it |
+| **Naming the measure that is ambiguous** | Carrying gross and net revenue as separate named columns, because one Sales column already net of discount hides the thing a discount analysis is asking about |
+| **Linear regression with scipy** | Measuring how fast margin falls against discount rate, returning the slope, r squared, p value and the break even discount |
+| **matplotlib** | Charts carrying the fitted line, the break even point and the actual values labelled on the points |
+
+`SQL Server` `PostgreSQL` `Power BI` `Power Query` `DAX` `Tableau` `Python` `pandas` `scipy` `matplotlib` `Excel` `PowerPoint`
 
 ---
 
@@ -127,7 +137,7 @@ Project based analytics on industry datasets, each scoped to a business brief an
 
 | Project | Tools | Focus |
 |---|---|---|
-| [Retail Sales and Profitability Analysis](https://github.com/Marvllous/retail-sales-and-profitability-analysis) | Tableau | Growth against margin, discounting and returns |
+| [Retail Sales and Profitability Analysis](https://github.com/Marvllous/retail-sales-and-profitability-analysis) | Tableau, Python, pandas | Growth against margin, discounting and returns |
 | [Bank Loan Default Analysis](https://github.com/Marvllous/bank-loan-default-analysis) | Power BI, Power Query, DAX | Loan defaults, arrears and loss concentration |
 | [Production Downtime Analysis](https://github.com/Marvllous/production-downtime-analysis) | SQL Server, Power BI, PowerPoint | Production downtime and bottlenecks |
 | [Loan Portfolio Risk Analysis](https://github.com/Marvllous/loan-portfolio-risk-analysis) | Power BI, DAX | Credit risk, defaults and exposure |
@@ -136,13 +146,13 @@ Project based analytics on industry datasets, each scoped to a business brief an
 <br>
 
 ### [Retail Sales and Profitability Analysis](https://github.com/Marvllous/retail-sales-and-profitability-analysis)
-`Tableau` `Excel` · 10Alytics, 2026
+`Tableau` `Python` `pandas` `scipy` `Excel` · 10Alytics, 2026
 
 **Problem:** A midsize omnichannel retailer had grown sales in each of three years. Management could see the top line rising and nothing underneath it. The brief asked whether that growth was producing profit, what discounting was costing, and which categories, channels and regions were carrying the business.
 
-**What I did:** Built the measure layer in Tableau from row level price, cost, quantity and discount, related the sales table to a target table so performance could be read against plan, and delivered a five chart dashboard filtered by category and year. Partway through the build I found my revenue measure was multiplying two totals together instead of multiplying on each row, which had reported revenue as $9.13B against an actual $988,237.75. I caught it by checking whether the three year figures summed to the unfiltered total, and documented the error and the test in the repository.
+**What I did:** Built the measure layer in Tableau from row level price, cost, quantity and discount, related the sales table to a target table so performance could be read against plan, and delivered a five chart dashboard filtered by category and year. Partway through the build I found my revenue measure was multiplying two totals together instead of multiplying on each row, which had reported revenue as $9.13B against an actual $988,237.75. I caught it by checking whether the three year figures summed to the unfiltered total, and documented the error and the test in the repository. I then rebuilt the whole analysis in pandas as a second check, reproduced all 14 published figures, and extended it with a regression the dashboard could not produce.
 
-**What it showed:** Revenue grew 33.6% across three years while profit margin moved 0.22 of a percentage point, so the growth was adding volume and nothing else. The ranking by revenue is close to the reverse of the ranking by margin: laptops and phones take a third of all revenue at 7.57% and 11.89% margin, while accessories return 47.50% on a quarter of that revenue. November is the largest month of the year and one of the least profitable, selling 42% more than September at a 16.57% margin against 24.31%, because the average discount more than doubles. Across three years discounting gave away $82,670.70, worth 37% of total profit, and at a 30% discount the business sells at a loss.
+**What it showed:** Revenue grew 33.6% across three years while profit margin moved 0.22 of a percentage point, so the growth was adding volume and nothing else. The ranking by revenue is close to the reverse of the ranking by margin: laptops and phones take a third of all revenue at 7.57% and 11.89% margin, while accessories return 47.50% on a quarter of that revenue. November is the largest month of the year and one of the least profitable, selling 42% more than September at a 16.57% margin against 24.31%, because the average discount more than doubles. Across three years discounting gave away $82,670.70, worth 37% of total profit, and at a 30% discount the business sells at a loss. Regressing margin on discount rate puts a figure on that: every point of discount costs 1.089 points of margin, with an r squared of 0.9965, so break even sits at a 29.2% discount and a ceiling becomes arithmetic rather than judgement.
 
 <br>
 
