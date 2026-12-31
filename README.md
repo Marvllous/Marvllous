@@ -85,7 +85,7 @@ I also try to be clear about where the evidence stops. In a sales and order revi
 | **Pivot architecture** | Seven PivotTables on one shared cache, with slicers filtering the whole page from one click |
 | **Picking the right average** | Banding categories against the median, not the mean, because one big value drags an average and puts the rest in the wrong group |
 
-`SQL Server` `PostgreSQL` `Power BI` `Power Query` `DAX` `Tableau` `Excel` `PowerPoint`
+`SQL Server` `PostgreSQL` `Power BI` `Power Query` `DAX` `Tableau` `Python` `pandas` `Excel` `PowerPoint`
 
 ---
 
