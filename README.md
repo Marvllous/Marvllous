@@ -119,7 +119,7 @@ Surface driver performance gaps early enough to act on them, by querying the sta
 
 Took daily round finish times from between 13:00 and 15:00 to around midday against a 15:00 cutoff on unchanged volume, by exporting the delivery manifest and rebuilding the allocation in pivot tables, clustering 200+ daily stops by recipient postcode and balancing round size against distance. The method is still how the station allocates.
 
-Close 20 to 25 escalated exception cases a week on documented evidence instead of judgement, taking each case from both the driver on the round and the customer directly, and verifying the coordinates recorded on the proof of delivery against the customer's registered address and the door location in Google Maps to separate a genuine misdelivery from a false claim.
+Close 20 to 25 escalated exception cases a week on documented evidence instead of judgement, taking each case from both the driver on the round and the customer directly, and verifying the GPS coordinates captured on the proof of delivery against the customer's registered address and its entrance, which separates a genuine misdelivery from a false claim.
 
 Moved the station to Top 10 across the EU network on customer experience, by working the complaint records as a dataset instead of a queue, isolating the recurring causes behind them and putting corrective actions against those causes, not against the individual cases.
 
